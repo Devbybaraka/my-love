@@ -58,37 +58,37 @@ export default function ChristmasApology() {
         type="button"
         onClick={close}
         aria-label="close"
-        className="absolute inset-0 cursor-default bg-ink/80 backdrop-blur-sm"
+        className="absolute inset-0 cursor-default bg-ink/25 backdrop-blur-[2px]"
       />
 
-      <div className="glass relative max-h-[calc(100dvh-3rem)] w-full max-w-md overflow-y-auto rounded-3xl border-gold/25 bg-plum/90 p-6 text-center shadow-soft animate-fade-up sm:p-8">
+      <div className="relative max-h-[calc(100dvh-3rem)] w-full max-w-md animate-fade-up overflow-y-auto rounded-[26px] border border-gold/30 bg-white p-6 text-center shadow-soft sm:p-8">
         {/* a garland of pine, berry and gold across the top */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-pine via-gold/70 to-berry"
+          className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-pine via-gold to-berry"
         />
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute left-4 top-3 text-gold/40"
+          className="pointer-events-none absolute left-4 top-3 text-[11px] text-gold/50"
         >
           ❄
         </p>
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute right-4 top-3 text-gold/40"
+          className="pointer-events-none absolute right-4 top-3 text-[11px] text-gold/50"
         >
           ❄
         </p>
 
         {forgiven ? (
           <>
-            <p className="mt-2 text-[9px] uppercase tracking-[0.34em] text-gold/60">
+            <p className="mt-2 text-[9px] uppercase tracking-[0.34em] text-gold-deep">
               merry christmas
             </p>
-            <h2 className="mt-3 font-display text-3xl leading-tight text-cream">
-              Thank you, <span className="text-rose-soft">baby</span>. ♥
+            <h2 className="mt-3 font-display text-[30px] leading-tight text-ink">
+              Thank you, <span className="text-gold-deep">baby</span>. ♥
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-cream/60">
+            <p className="mt-4 text-sm leading-relaxed text-ink/60">
               I&rsquo;ll do better than the silence. I promise. Now come here and
               let me hold you for a while.
             </p>
@@ -98,21 +98,21 @@ export default function ChristmasApology() {
           </>
         ) : (
           <>
-            <p className="mt-2 text-[9px] uppercase tracking-[0.34em] text-gold/60">
+            <p className="mt-2 text-[9px] uppercase tracking-[0.34em] text-gold-deep">
               before anything else
             </p>
             <h2
               id="apology-heading"
-              className="mt-3 font-display text-3xl leading-tight text-cream sm:text-4xl"
+              className="mt-3 font-display text-[30px] leading-tight text-ink sm:text-4xl"
             >
-              I&rsquo;m sorry, <span className="text-rose-soft">my love</span>.
+              I&rsquo;m sorry, <span className="text-gold-deep">my love</span>.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-cream/65">
+            <p className="mt-4 text-sm leading-relaxed text-ink/65">
               I saw your message and I left it sitting there. I didn&rsquo;t mean
               to. Not a single minute of it was me not caring — I got in my own
               head, and you were left waiting. That&rsquo;s on me.
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-cream/65">
+            <p className="mt-3 text-sm leading-relaxed text-ink/65">
               You didn&rsquo;t deserve the silence. I&rsquo;m asking you to
               forgive me — not because it&rsquo;s Christmas, because it&rsquo;s
               you.
@@ -133,7 +133,7 @@ export default function ChristmasApology() {
               I&rsquo;m still a little hurt
             </button>
 
-            <p className="mt-5 font-hand text-lg text-gold/70">
+            <p className="mt-5 font-hand text-[19px] text-pine">
               Merry Christmas, Shaniz ✦
             </p>
           </>
