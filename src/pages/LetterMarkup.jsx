@@ -1,6 +1,7 @@
 /* Converted from the original hand-written letter. Markup only —
    behaviour lives in useLetterEffects(). */
 import { Link } from 'react-router-dom';
+import { isChristmasSeason } from '../lib/season';
 
 function renderParagraph(text) {
   return text.split(/(\*[^*]+\*)/g).map((part, index) =>
@@ -15,6 +16,7 @@ function renderParagraph(text) {
 }
 
 export default function LetterMarkup({ letter }) {
+  const christmas = isChristmasSeason();
   const paragraphs = letter.body
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
@@ -38,7 +40,9 @@ export default function LetterMarkup({ letter }) {
         <section className="hero">
           <div className="moon" aria-hidden="true"></div>
           <div className="wrap hero-inner" id="heroInner">
-            <p className="kicker">for you &mdash; especially on the heavy days</p>
+            <p className="kicker">
+              for you &mdash; especially on the heavy days{christmas ? ', and especially at christmas' : ''}
+            </p>
             <h1>For <span className="her-name">my love</span>,<em>on a heavy day</em></h1>
             <p className="sub">I made you a little universe. Every star, every word, every quiet bit of it is yours. Scroll slowly &mdash; it&rsquo;s all for you.</p>
             <div className="hero-links">

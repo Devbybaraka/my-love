@@ -19,6 +19,17 @@ export default {
           soft: '#f6e3bc',
           deep: '#b8934f',
         },
+        pine: {
+          DEFAULT: '#2f5546',
+          soft: '#42735e',
+          deep: '#1d3a2f',
+        },
+        berry: {
+          DEFAULT: '#c2453f',
+          soft: '#e0685f',
+          deep: '#8f2f2b',
+        },
+        snow: '#f4f8ff',
         cream: '#fbf3ec',
       },
       fontFamily: {

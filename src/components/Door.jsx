@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { api } from '../lib/api';
+import Snowfall from './Snowfall';
+import { isChristmasSeason } from '../lib/season';
 
 // Sweet, loving ways to say "that's not the word" — a different one each time,
 // so a wrong guess still feels like love, not a scolding.
@@ -50,7 +52,8 @@ export default function Door({ onUnlocked }) {
   }
 
   return (
-    <div className="aura flex min-h-screen items-center justify-center px-5 py-16">
+    <div className="aura relative flex min-h-screen items-center justify-center px-5 py-16">
+      {isChristmasSeason() && <Snowfall />}
       <form
         onSubmit={submit}
         className="glass w-full max-w-sm rounded-3xl p-8 text-center animate-fade-up"
@@ -88,6 +91,11 @@ export default function Door({ onUnlocked }) {
         <p className="mt-5 font-hand text-lg text-rose/70">
           for Shaniz ♡
         </p>
+        {isChristmasSeason() && (
+          <p className="mt-1 font-hand text-base text-gold/70">
+            merry christmas, my love ✦
+          </p>
+        )}
       </form>
     </div>
   );

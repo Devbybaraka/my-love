@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import LetterMarkup from './LetterMarkup.jsx';
 import { useLetterEffects } from '../lib/useLetterEffects.js';
 import { DEFAULT_LETTER, normalizeLetter } from '../lib/letterDefaults.js';
+import Snowfall from '../components/Snowfall.jsx';
+import ChristmasApology from '../components/ChristmasApology.jsx';
+import { isChristmasSeason } from '../lib/season.js';
 import '../styles/letter.css';
 
 export default function Landing() {
@@ -23,9 +26,19 @@ export default function Landing() {
     };
   }, []);
 
+  const christmas = isChristmasSeason();
+
   return (
     <div ref={rootRef} className="letter-root">
+      {christmas && <Snowfall />}
+      <ChristmasApology />
       <LetterMarkup letter={letter} />
+
+      {christmas && (
+        <p className="pointer-events-none fixed bottom-4 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap font-hand text-base text-gold-soft/80 drop-shadow sm:text-lg">
+          merry christmas, my love ✦
+        </p>
+      )}
     </div>
   );
 }

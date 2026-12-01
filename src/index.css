@@ -86,3 +86,51 @@
     display: none;
   }
 }
+
+/* ---------- christmas: soft snow over everything ---------- */
+.snowfall {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  overflow: hidden;
+}
+
+.snowfall-flake {
+  position: absolute;
+  top: -6vh;
+  border-radius: 999px;
+  background: #f4f8ff;
+  box-shadow: 0 0 8px rgba(244, 248, 255, 0.55);
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--drift, 24px), 112vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
+
+/* a quiet garland along the very bottom of the header */
+.xmas-edge {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    #2f5546 18%,
+    #e8c58c 50%,
+    #c2453f 82%,
+    transparent
+  );
+}
