@@ -145,3 +145,15 @@
     transparent
   );
 }
+
+/* the christmas line in the letter's footer */
+.xmas-footer {
+  display: inline-block;
+  margin-top: 0.7rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.55rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #a8873d;
+}

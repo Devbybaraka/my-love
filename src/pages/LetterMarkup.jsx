@@ -245,6 +245,12 @@ export default function LetterMarkup({ letter }) {
 
       <footer>
         written at an hour I should have been asleep &mdash; for you
+        {christmas && (
+          <>
+            <br />
+            <span className="xmas-footer">merry christmas, my love ✦</span>
+          </>
+        )}
       </footer>
 
       <button className="sound" id="soundToggle" aria-pressed="false" aria-label="Toggle ambient sound">

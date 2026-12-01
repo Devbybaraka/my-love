@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
+import Snowfall from './Snowfall';
 import { isChristmasSeason } from '../lib/season';
 
 const linkBase =
@@ -9,6 +10,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-gold/15 bg-cream/85 backdrop-blur-xl">
+      {christmas && <Snowfall />}
       {christmas && (
         <span
           aria-hidden="true"

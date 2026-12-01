@@ -33,12 +33,6 @@ export default function Landing() {
       {christmas && <Snowfall />}
       <ChristmasApology />
       <LetterMarkup letter={letter} />
-
-      {christmas && (
-        <p className="pointer-events-none fixed bottom-4 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap font-hand text-base text-gold-deep/75 drop-shadow sm:text-lg">
-          merry christmas, my love ✦
-        </p>
-      )}
     </div>
   );
 }
