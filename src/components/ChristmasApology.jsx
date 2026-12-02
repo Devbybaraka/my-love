@@ -92,9 +92,6 @@ export default function ChristmasApology() {
               I&rsquo;ll do better than the silence. I promise. Now come here and
               let me hold you for a while.
             </p>
-            <button type="button" onClick={close} className="btn-primary mt-6 w-full">
-              come sit with me
-            </button>
           </>
         ) : (
           <>
@@ -124,13 +121,6 @@ export default function ChristmasApology() {
               className="btn-primary mt-6 w-full"
             >
               I forgive you ♥
-            </button>
-            <button
-              type="button"
-              onClick={close}
-              className="btn-ghost mt-2.5 w-full"
-            >
-              I&rsquo;m still a little hurt
             </button>
 
             <p className="mt-5 font-hand text-[19px] text-pine">
