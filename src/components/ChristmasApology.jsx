@@ -108,8 +108,9 @@ export default function ChristmasApology() {
               I&rsquo;m here, <span className="text-gold-deep">my love</span>. ♥
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink/60">
-              You have every right to be hurt. I&rsquo;m sorry &mdash; and I
-              promise to change. I&rsquo;m sorry, baby.
+              I know I can&rsquo;t undo it with one night&rsquo;s work. Take all
+              the time you need &mdash; I&rsquo;m not going anywhere, and I&rsquo;ll
+              keep showing up until the hurt softens. I&rsquo;m sorry, baby.
             </p>
           </>
         ) : (
