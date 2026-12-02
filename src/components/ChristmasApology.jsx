@@ -6,7 +6,7 @@ const SEEN_KEY = 'mc-christmas-apology';
 
 export default function ChristmasApology() {
   const [open, setOpen] = useState(false);
-  const [forgiven, setForgiven] = useState(false);
+  const [response, setResponse] = useState(null);
 
   useEffect(() => {
     try {
@@ -42,7 +42,12 @@ export default function ChristmasApology() {
 
   function forgive() {
     remember();
-    setForgiven(true);
+    setResponse('forgiven');
+  }
+
+  function hurt() {
+    remember();
+    setResponse('hurt');
   }
 
   if (!open) return null;
@@ -80,7 +85,7 @@ export default function ChristmasApology() {
           ❄
         </p>
 
-        {forgiven ? (
+        {response === 'forgiven' ? (
           <>
             <p className="mt-2 text-[9px] uppercase tracking-[0.34em] text-gold-deep">
               merry christmas
@@ -91,6 +96,20 @@ export default function ChristmasApology() {
             <p className="mt-4 text-sm leading-relaxed text-ink/60">
               You have every right to be hurt. I&rsquo;m sorry &mdash; and I
               promise to change. I&rsquo;m sorry, baby.
+            </p>
+          </>
+        ) : response === 'hurt' ? (
+          <>
+            <p className="mt-2 text-[9px] uppercase tracking-[0.34em] text-gold-deep">
+              merry christmas
+            </p>
+            <h2 className="mt-3 font-display text-[30px] leading-tight text-ink">
+              I&rsquo;m here, <span className="text-gold-deep">my love</span>. ♥
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-ink/60">
+              I know I can&rsquo;t undo it with one night&rsquo;s work. Take all
+              the time you need &mdash; I&rsquo;m not going anywhere, and I&rsquo;ll
+              keep showing up until the hurt softens. I&rsquo;m sorry, baby.
             </p>
           </>
         ) : (
@@ -124,7 +143,7 @@ export default function ChristmasApology() {
             </button>
             <button
               type="button"
-              onClick={forgive}
+              onClick={hurt}
               className="btn-ghost mt-2.5 w-full"
             >
               I&rsquo;m still a little hurt
