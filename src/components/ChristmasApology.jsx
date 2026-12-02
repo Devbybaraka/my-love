@@ -86,11 +86,11 @@ export default function ChristmasApology() {
               merry christmas
             </p>
             <h2 className="mt-3 font-display text-[30px] leading-tight text-ink">
-              Thank you, <span className="text-gold-deep">baby</span>. ♥
+              I&rsquo;m sorry, <span className="text-gold-deep">baby</span>. ♥
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink/60">
-              I&rsquo;ll do better than the silence. I promise. Now come here and
-              let me hold you for a while.
+              You have every right to be hurt. I&rsquo;m sorry &mdash; and I
+              promise to change. I&rsquo;m sorry, baby.
             </p>
           </>
         ) : (
