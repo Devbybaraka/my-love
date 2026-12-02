@@ -9,6 +9,13 @@ import Series from './pages/Series';
 import Door from './components/Door';
 import { api } from './lib/api';
 
+// The word is only for the little cinema — the letter itself is open.
+const GATED_PATHS = ['/movies', '/watch', '/series'];
+
+function isGated(pathname) {
+  return GATED_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -18,8 +25,10 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  // The door: if a word is configured on the server, nothing renders until it
-  // has been said. `required: false` (no word set) leaves the site open.
+  // The door: if a word is configured on the server, the film pages ask for it
+  // before they open. `required: false` (no word set) leaves them open, and the
+  // letter page never asks.
+  const { pathname } = useLocation();
   const [door, setDoor] = useState({ status: 'checking', required: false, ok: true });
 
   useEffect(() => {
@@ -44,7 +53,9 @@ export default function App() {
     };
   }, []);
 
-  if (door.status === 'checking') {
+  const gated = isGated(pathname);
+
+  if (gated && door.status === 'checking') {
     return (
       <div className="aura grid min-h-screen place-items-center">
         <span className="animate-pulse font-display text-2xl text-ink/45">♥</span>
@@ -52,7 +63,7 @@ export default function App() {
     );
   }
 
-  if (door.required && !door.ok) {
+  if (gated && door.required && !door.ok) {
     return <Door onUnlocked={() => setDoor({ status: 'ready', required: true, ok: true })} />;
   }
 

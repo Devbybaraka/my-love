@@ -1,5 +1,6 @@
-// The door: one shared word that opens the whole site, so the letter and the
-// films aren't readable by anyone who happens to find the URL.
+// The door: one shared word that opens the film pages only, so the little
+// cinema isn't readable by anyone who happens to find the URL. The letter page
+// stays open to whoever has the link.
 //
 // The word is checked here (never shipped to the browser). A successful check
 // sets a signed, http-only cookie; every read endpoint requires it. Changing

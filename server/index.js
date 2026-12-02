@@ -569,7 +569,9 @@ app.delete('/api/series/:id', requireKey, async (req, res, next) => {
 });
 
 /* ---------------------------- letter ---------------------------- */
-app.get('/api/letter', requireAccess, async (_req, res, next) => {
+// The letter is open — the word only looks after the films. Writing it still
+// needs the upload key.
+app.get('/api/letter', async (_req, res, next) => {
   try {
     const { rows } = await pool.query('SELECT * FROM letter WHERE id = 1');
     res.json({ letter: rows[0] || null });

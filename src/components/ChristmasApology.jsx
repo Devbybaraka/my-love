@@ -108,14 +108,12 @@ export default function ChristmasApology() {
               I&rsquo;m sorry, <span className="text-gold-deep">my love</span>.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink/65">
-              I saw your message and I left it sitting there. I didn&rsquo;t mean
-              to. Not a single minute of it was me not caring — I got in my own
-              head, and you were left waiting. That&rsquo;s on me.
+              My love, I&rsquo;m truly sorry for making you feel like I assumed
+              you. I never did &mdash; I&rsquo;m sorry, my love.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink/65">
-              You didn&rsquo;t deserve the silence. I&rsquo;m asking you to
-              forgive me — not because it&rsquo;s Christmas, because it&rsquo;s
-              you.
+              I&rsquo;ve spent the whole night making this for you, to show you
+              how sorry I am. Please&hellip; I&rsquo;m sorry.
             </p>
 
             <button
