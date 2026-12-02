@@ -122,6 +122,13 @@ export default function ChristmasApology() {
             >
               I forgive you ♥
             </button>
+            <button
+              type="button"
+              onClick={forgive}
+              className="btn-ghost mt-2.5 w-full"
+            >
+              I&rsquo;m still a little hurt
+            </button>
 
             <p className="mt-5 font-hand text-[19px] text-pine">
               Merry Christmas, Shaniz ✦
