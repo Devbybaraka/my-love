@@ -91,11 +91,12 @@ export default function ChristmasApology() {
               merry christmas
             </p>
             <h2 className="mt-3 font-display text-[30px] leading-tight text-ink">
-              I&rsquo;m sorry, <span className="text-gold-deep">baby</span>. ♥
+              Thank you, <span className="text-gold-deep">my love</span>. ♥
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink/60">
-              You have every right to be hurt. I&rsquo;m sorry &mdash; and I
-              promise to change. I&rsquo;m sorry, baby.
+              Thank you for forgiving me. It means more than I can say. I
+              promise to do better &mdash; I&rsquo;ll keep showing you, every
+              day. I love you, baby.
             </p>
           </>
         ) : response === 'hurt' ? (
@@ -107,9 +108,8 @@ export default function ChristmasApology() {
               I&rsquo;m here, <span className="text-gold-deep">my love</span>. ♥
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-ink/60">
-              I know I can&rsquo;t undo it with one night&rsquo;s work. Take all
-              the time you need &mdash; I&rsquo;m not going anywhere, and I&rsquo;ll
-              keep showing up until the hurt softens. I&rsquo;m sorry, baby.
+              You have every right to be hurt. I&rsquo;m sorry &mdash; and I
+              promise to change. I&rsquo;m sorry, baby.
             </p>
           </>
         ) : (
