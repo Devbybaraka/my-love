@@ -562,6 +562,7 @@ app.post('/api/ask-ai', askAttempts, async (req, res) => {
     console.error('[ai]', error.message);
     res.status(error.status || 502).json({
       error: 'The little assistant could not answer just now. Try again in a moment.',
+      detail: error.message,
     });
   }
 });
