@@ -3,6 +3,9 @@
 import { GoogleGenAI } from '@google/genai';
 
 const MODEL = 'gemini-2.5-flash';
+// gemini-2.5-flash lives on v1beta; the SDK defaults to v1, which answers
+// 404 "model not found" for it.
+const API_VERSION = 'v1beta';
 
 const INSTRUCTIONS = [
   'You are the little helper inside "Our Movie Corner", a private website that',
@@ -30,7 +33,10 @@ function getClient() {
   if (!key) return null;
   // Rebuild if the key changed (a redeploy with a rotated key).
   if (!client || clientKey !== key) {
-    client = new GoogleGenAI({ apiKey: key });
+    client = new GoogleGenAI({
+      apiKey: key,
+      httpOptions: { apiVersion: API_VERSION },
+    });
     clientKey = key;
   }
   return client;

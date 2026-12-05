@@ -3,7 +3,6 @@ import LetterMarkup from './LetterMarkup.jsx';
 import { useLetterEffects } from '../lib/useLetterEffects.js';
 import { DEFAULT_LETTER, normalizeLetter } from '../lib/letterDefaults.js';
 import Snowfall from '../components/Snowfall.jsx';
-import ChristmasApology from '../components/ChristmasApology.jsx';
 import { isChristmasSeason } from '../lib/season.js';
 import '../styles/letter.css';
 
@@ -31,7 +30,6 @@ export default function Landing() {
   return (
     <div ref={rootRef} className="letter-root">
       {christmas && <Snowfall />}
-      <ChristmasApology />
       <LetterMarkup letter={letter} />
     </div>
   );
