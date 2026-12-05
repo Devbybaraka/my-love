@@ -2,9 +2,8 @@
 // posts a question and gets text back, never the key.
 import { GoogleGenAI } from '@google/genai';
 
-const MODEL = 'gemini-2.5-flash';
-// gemini-2.5-flash lives on v1beta; the SDK defaults to v1, which answers
-// 404 "model not found" for it.
+const MODEL = 'gemini-3.5-flash-lite';
+// Pin the API version the model is served on; the SDK defaults to v1.
 const API_VERSION = 'v1beta';
 
 const INSTRUCTIONS = [

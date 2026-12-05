@@ -50,7 +50,7 @@ npm run db:init         # creates the `movies` and `letter` tables
 | `CLOUDINARY_CLOUD_NAME` / `_API_KEY` / `_API_SECRET` | for posters | Posters go to Cloudinary; empty means `./uploads/`. |
 | `RESEND_API_KEY` / `NOTIFY_EMAIL` | no | Sends *her* a short email when a new film or episode goes up. With them empty nothing is sent and uploads behave exactly the same. `NOTIFY_FROM` overrides the sender (default `onboarding@resend.dev`, which only delivers to your own Resend account address until you verify a domain). |
 | `PUBLIC_SITE_URL` | no | Used to put a working "open it" link in that email, e.g. `https://my-love-plum-five.vercel.app`. |
-| `GEMINI_API_KEY` | for the little helper | Server-side only key for **ask it** (`POST /api/ask-ai`, `gemini-2.5-flash`). Empty means the widget gently says it isn't configured — nothing else changes. Add it in Vercel → Project → Settings → Environment Variables, never in the frontend. |
+| `GEMINI_API_KEY` | for the little helper | Server-side only key for **ask it** (`POST /api/ask-ai`, `gemini-3.5-flash-lite`). Empty means the widget gently says it isn't configured — nothing else changes. Add it in Vercel → Project → Settings → Environment Variables, never in the frontend. |
 
 `.env` is gitignored. Never commit it.
 
