@@ -52,11 +52,16 @@ export default {
       },
       animation: {
         'fade-up': 'fadeUp .9s cubic-bezier(.16,.8,.3,1) both',
+        'slide-in': 'slideIn .8s cubic-bezier(.16,.8,.3,1) both',
         'soft-pulse': 'softPulse 4s ease-in-out infinite',
       },
       keyframes: {
         fadeUp: {
           '0%': { opacity: 0, transform: 'translateY(18px)' },
+          '100%': { opacity: 1, transform: 'none' },
+        },
+        slideIn: {
+          '0%': { opacity: 0, transform: 'translate3d(-22px, 12px, 0)' },
           '100%': { opacity: 1, transform: 'none' },
         },
         softPulse: {

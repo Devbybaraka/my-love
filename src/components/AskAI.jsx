@@ -3,19 +3,42 @@ import { api } from '../lib/api';
 
 const GREETING = {
   role: 'model',
-  text: 'Hi, love. Ask me anything — a film for tonight, or whatever is on your mind.',
+  text: 'Hi, love. Ask me anything — our movie corner is resting for now, but a few little videos are on the way.',
 };
+
+// The star says hello once, the first time she opens the site.
+const NOTICE_KEY = 'mc-helper-notice';
 
 // A small, quiet helper in the corner. The key lives on the server; this only
 // ever sends the question and renders the answer.
 export default function AskAI() {
   const [open, setOpen] = useState(false);
+  const [notice, setNotice] = useState(false);
   const [messages, setMessages] = useState([GREETING]);
   const [prompt, setPrompt] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const listRef = useRef(null);
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    let seen = true;
+    try {
+      seen = window.localStorage.getItem(NOTICE_KEY) === '1';
+    } catch {
+      seen = true;
+    }
+    if (!seen) setNotice(true);
+  }, []);
+
+  function hideNotice() {
+    try {
+      window.localStorage.setItem(NOTICE_KEY, '1');
+    } catch {
+      /* private mode — it just shows again next time */
+    }
+    setNotice(false);
+  }
 
   useEffect(() => {
     if (!open) return undefined;
@@ -59,6 +82,42 @@ export default function AskAI() {
 
   return (
     <div className="fixed bottom-4 left-4 z-40 flex flex-col items-start gap-3 sm:bottom-6 sm:left-6">
+      {!open && notice && (
+        <div
+          role="status"
+          className="relative w-[min(19rem,calc(100vw-2rem))] animate-slide-in rounded-2xl border border-ink/10 border-t-2 border-t-gold bg-white px-4 py-3.5 shadow-soft"
+        >
+          <button
+            type="button"
+            onClick={hideNotice}
+            aria-label="Hide this note"
+            className="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full text-[11px] text-ink/35 transition hover:text-ink"
+          >
+            ✕
+          </button>
+          <p className="text-[8px] uppercase tracking-[0.32em] text-gold">
+            from the star, with love
+          </p>
+          <p className="mt-1.5 pr-4 font-display text-[15px] leading-snug text-ink">
+            A little helper lives down here now.
+          </p>
+          <p className="mt-1 text-[12px] leading-relaxed text-ink/55">
+            Tap the ✦ and ask it anything, my love. Our movie corner is resting
+            for now, but a few little videos are on their way.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              hideNotice();
+              setOpen(true);
+            }}
+            className="mt-3 inline-flex items-center gap-1.5 text-[9px] uppercase tracking-[0.26em] text-gold-deep transition hover:text-pine"
+          >
+            ask it <span aria-hidden="true">✦</span>
+          </button>
+        </div>
+      )}
+
       {open && (
         <section
           aria-label="Ask the little helper"
