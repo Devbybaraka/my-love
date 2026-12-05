@@ -89,6 +89,9 @@ export default function Movies() {
           Every film in here is one I want to watch with you — your head on my
           shoulder, my hand in yours, the world on pause for two hours.
         </p>
+        <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-pine/25 bg-blush-soft/60 px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-pine">
+          no password anymore — our movie corner is open to us ♥
+        </p>
 
         {resume.length > 0 && (
           <section className="mt-8">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-// Shown once per browser, on the letter, right after the door opens.
+// Shown once per browser, on the letter.
 // He went quiet when she needed an answer, and this is the sorry.
 const SEEN_KEY = 'mc-christmas-apology';
 

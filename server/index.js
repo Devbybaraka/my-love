@@ -9,14 +9,6 @@ import { fileURLToPath } from 'node:url';
 import { pool, initSchema } from './db.js';
 import { cloudinaryReady, uploadFromPath, deleteByUrl } from './cloudinary.js';
 import { bunnyReady, createBunnyVideo, deleteBunnyVideo } from './bunny.js';
-import {
-  accessRequired,
-  wordIsRight,
-  setDoorCookie,
-  clearDoorCookie,
-  hasDoor,
-  requireAccess,
-} from './access.js';
 import { rateLimit } from './rateLimit.js';
 import { notifyNewThing, notificationsReady } from './notify.js';
 
@@ -113,39 +105,11 @@ app.get('/api/health', async (_req, res) => {
       cloudinary: cloudinaryReady,
       storage: cloudinaryReady ? 'cloudinary' : 'disk',
       bunny: bunnyReady,
-      door: accessRequired,
       notify: notificationsReady,
     });
   } catch (error) {
     res.status(500).json({ ok: false, error: error.message });
   }
-});
-
-/* ----------------------------- the door ----------------------------- */
-// One word (SITE_PASSCODE, falling back to UPLOAD_PASSCODE) opens the whole
-// site. Wrong guesses are throttled per IP.
-const doorAttempts = rateLimit({
-  max: 8,
-  windowMs: 15 * 60 * 1000,
-  message: 'Too many tries. Wait a few minutes, then try the word again.',
-});
-
-app.get('/api/access', (req, res) => {
-  res.json({ required: accessRequired, ok: hasDoor(req) });
-});
-
-app.post('/api/access', doorAttempts, (req, res) => {
-  const word = (req.body || {}).passphrase || '';
-  if (!wordIsRight(word)) {
-    return res.status(401).json({ error: 'That word is not the one we picked.', locked: true });
-  }
-  setDoorCookie(req, res);
-  res.json({ ok: true });
-});
-
-app.delete('/api/access', (req, res) => {
-  clearDoorCookie(req, res);
-  res.json({ ok: true });
 });
 
 /* ------------------------- bunny stream ------------------------- */
@@ -165,7 +129,7 @@ app.post('/api/bunny/create-upload', requireKey, express.json(), async (req, res
 });
 
 /* ---------------------------- movies ---------------------------- */
-app.get('/api/movies', requireAccess, async (_req, res, next) => {
+app.get('/api/movies', async (_req, res, next) => {
   try {
     const { rows } = await pool.query(
       'SELECT * FROM movies ORDER BY created_at DESC, id DESC'
@@ -176,7 +140,7 @@ app.get('/api/movies', requireAccess, async (_req, res, next) => {
   }
 });
 
-app.get('/api/movies/:id', requireAccess, async (req, res, next) => {
+app.get('/api/movies/:id', async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) {
@@ -294,7 +258,7 @@ const noteAttempts = rateLimit({
   message: 'Slow down a moment — one note at a time.',
 });
 
-app.post('/api/movies/:id/notes', requireAccess, noteAttempts, async (req, res, next) => {
+app.post('/api/movies/:id/notes', noteAttempts, async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) {
@@ -358,7 +322,7 @@ app.delete('/api/movies/:id', requireKey, async (req, res, next) => {
 });
 
 /* ---------------------------- series ---------------------------- */
-app.get('/api/series', requireAccess, async (_req, res, next) => {
+app.get('/api/series', async (_req, res, next) => {
   try {
     const { rows } = await pool.query(
       `SELECT s.*,
@@ -372,7 +336,7 @@ app.get('/api/series', requireAccess, async (_req, res, next) => {
   }
 });
 
-app.get('/api/series/:id', requireAccess, async (req, res, next) => {
+app.get('/api/series/:id', async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) {
@@ -569,8 +533,7 @@ app.delete('/api/series/:id', requireKey, async (req, res, next) => {
 });
 
 /* ---------------------------- letter ---------------------------- */
-// The letter is open — the word only looks after the films. Writing it still
-// needs the upload key.
+// The letter and the films are both open. Writing still needs the upload key.
 app.get('/api/letter', async (_req, res, next) => {
   try {
     const { rows } = await pool.query('SELECT * FROM letter WHERE id = 1');

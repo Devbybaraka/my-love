@@ -43,8 +43,7 @@ npm run db:init         # creates the `movies` and `letter` tables
 | --- | --- | --- |
 | `DATABASE_URL` | yes | Your Neon connection string (Project → Connection Details → copy the **pooled** string). Keep `?sslmode=require` at the end. |
 | `PORT` | no | API port. Defaults to `4000`. The Vite dev server proxies `/api` and `/uploads` here. |
-| `UPLOAD_PASSCODE` | **yes (set one)** | The word you type on `/upload` and `/letter`. It is also sent as the `x-upload-key` header for the API. |
-| `SITE_PASSCODE` | **set a simple one** | The word she types to open the **whole site** (films + letter). Make it short and easy to remember — it is *not* the upload word. Leave empty to reuse `UPLOAD_PASSCODE` (only if you want one word for both). |
+| `UPLOAD_PASSCODE` | **yes (set one)** | The owner word for adding and removing films and editing the letter. It is also sent as the `x-upload-key` header for the API. She never needs it — the movie corner has no password. |
 | `UPLOADS_DIR` | no | Where uploaded films are written. Defaults to `./uploads`. |
 | `BUNNY_STREAM_LIBRARY_ID` / `BUNNY_STREAM_API_KEY` | for videos | The Bunny Stream library id and its API key. Server-side only. Without them, video files go to `./uploads/` instead. |
 | `CLOUDINARY_CLOUD_NAME` / `_API_KEY` / `_API_SECRET` | for posters | Posters go to Cloudinary; empty means `./uploads/`. |
@@ -308,8 +307,6 @@ on an existing database — it only adds).
 | What you see | Why / fix |
 | --- | --- |
 | `That passphrase is not right` | The word you typed isn't `UPLOAD_PASSCODE`. Fix it in `.env` and restart the API. |
-| `That word is not the one we picked` | The door word (`SITE_PASSCODE`, or `UPLOAD_PASSCODE` if that's empty). |
-| `Too many tries. Wait a few minutes…` | The door allows 8 wrong guesses per 15 minutes per address. Wait it out; changing the word also clears it on restart. |
 | The site asks for the word again | The cookie expired or the word changed (a new word invalidates old cookies on purpose). Type the new one. |
 | `Cloudinary keys are not set yet` | You're on an older build. With current code, files simply go to `./uploads`. |
 | `That file is a little too big (200MB max)` | Compress the film (HandBrake, or `ffmpeg -i in.mp4 -vcodec h264 -crf 26 out.mp4`). |
@@ -447,11 +444,10 @@ Either way Neon stays the database and nothing else needs changing.
 
 A few details that make it feel less like a website:
 
-**The door.** With `SITE_PASSCODE` (or `UPLOAD_PASSCODE`) set, every page asks
-for the word before showing anything. It's checked on the server, sent back as
-an http-only cookie, and wrong guesses are throttled (8 per 15 minutes per
-address). To lock the site down harder, use a longer word — the cookie is signed
-with it, so changing the word logs everyone out.
+**No password on the movie corner.** The letter and the films open straight
+from the link — she never types a word to watch. Only *editing* is protected:
+`UPLOAD_PASSCODE` is required to add or remove films and to rewrite the
+letter, so nobody who finds the URL can change anything.
 
 **Picking up where you left off.** The player remembers the spot every few
 seconds, on that device only (nothing is stored on the server — her phone and
@@ -463,7 +459,7 @@ half-watched films and episodes.
 **Her notes.** Under every film is a small box: she can leave a line about it
 (name optional). They appear newest-first, and you can remove any of them (the
 remove link shows when your passphrase is saved in that browser). Notes are
-readable only through the door.
+open like everything else on the shelf.
 
 **A note when something new arrives.** Set `RESEND_API_KEY` + `NOTIFY_EMAIL`
 and she gets a short, dark-and-rose email whenever a film, series or episode is

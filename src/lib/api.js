@@ -27,28 +27,12 @@ async function read(res) {
   if (!res.ok) {
     const error = new Error(data.error || `Request failed (${res.status})`);
     error.status = res.status;
-    // The door cookie is gone or was never set — let the app ask for the word.
-    if (data.locked && typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('mc-locked'));
-    }
     throw error;
   }
   return data;
 }
 
 export const api = {
-  /* the door */
-  getAccess: () => fetch('/api/access').then(read),
-
-  openDoor: (passphrase) =>
-    fetch('/api/access', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ passphrase }),
-    }).then(read),
-
-  closeDoor: () => fetch('/api/access', { method: 'DELETE' }).then(read),
-
   /* Bunny Stream: mint a signature for one direct upload */
   createBunnyUpload: (title) =>
     fetch('/api/bunny/create-upload', {
