@@ -6,6 +6,7 @@ import Watch from './pages/Watch';
 import Upload from './pages/Upload';
 import LetterEditor from './pages/LetterEditor';
 import Series from './pages/Series';
+import AskAI from './components/AskAI';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -28,6 +29,7 @@ export default function App() {
         <Route path="/series/:id" element={<Series />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <AskAI />
     </>
   );
 }

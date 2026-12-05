@@ -4,34 +4,34 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Light luxury palette
-        cream: '#FDF8F3',
-        sand: '#EFE6DA',
+        // Holiday palette: deep evergreen, snow off-white, warm crimson, gold.
+        cream: '#F8FAFC',
+        sand: '#E6EDF3',
         ivory: '#FFFFFF',
-        ink: '#1A1A1A',
-        muted: '#6B6259',
+        ink: '#13231C',
+        muted: '#5B6B64',
         gold: {
-          DEFAULT: '#C5A253',
-          soft: '#E7D3A6',
-          deep: '#A8873D',
+          DEFAULT: '#D97706',
+          soft: '#F3C98B',
+          deep: '#B45309',
         },
         blush: {
-          DEFAULT: '#F8E1E7',
-          soft: '#FDF1F4',
-          deep: '#B5768A',
+          DEFAULT: '#FBE9EA',
+          soft: '#FEF4F4',
+          deep: '#B91C1C',
         },
-        // Christmas accents, used only in December.
+        // Christmas accents.
         pine: {
-          DEFAULT: '#2f5546',
-          soft: '#42735e',
-          deep: '#1d3a2f',
+          DEFAULT: '#0F291E',
+          soft: '#1B4231',
+          deep: '#081A12',
         },
         berry: {
-          DEFAULT: '#c2453f',
-          soft: '#e0685f',
-          deep: '#8f2f2b',
+          DEFAULT: '#B91C1C',
+          soft: '#D9534F',
+          deep: '#8F1414',
         },
-        snow: '#ffffff',
+        snow: '#F8FAFC',
       },
       fontFamily: {
         display: ['"Playfair Display"', 'Georgia', 'serif'],
@@ -42,10 +42,10 @@ export default {
         luxe: '0.3em',
       },
       boxShadow: {
-        soft: '0 28px 70px -34px rgba(26,26,26,0.20), 0 2px 6px rgba(26,26,26,0.03)',
-        hair: '0 1px 2px rgba(26,26,26,0.05)',
-        gold: '0 18px 40px -22px rgba(197,162,83,0.55)',
-        glow: '0 18px 44px -26px rgba(197,162,83,0.45)',
+        soft: '0 16px 38px -30px rgba(11,23,18,0.18), 0 1px 3px rgba(11,23,18,0.04)',
+        hair: '0 1px 2px rgba(11,23,18,0.06)',
+        gold: '0 14px 30px -24px rgba(217,119,6,0.40)',
+        glow: '0 12px 30px -24px rgba(217,119,6,0.30)',
       },
       borderRadius: {
         luxe: '4px',

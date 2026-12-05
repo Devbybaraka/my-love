@@ -14,7 +14,7 @@ export default function Header() {
       {christmas && (
         <span
           aria-hidden="true"
-          className="xmas-edge absolute inset-x-0 bottom-0 h-px opacity-70"
+          className="xmas-edge absolute inset-x-0 bottom-0 h-0.5 opacity-90"
         />
       )}
       <div className="shell flex h-[60px] items-center justify-between gap-2 sm:h-[72px] sm:gap-3">

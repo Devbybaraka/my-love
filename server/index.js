@@ -10,6 +10,7 @@ import { pool, initSchema } from './db.js';
 import { cloudinaryReady, uploadFromPath, deleteByUrl } from './cloudinary.js';
 import { bunnyReady, createBunnyVideo, deleteBunnyVideo } from './bunny.js';
 import { rateLimit } from './rateLimit.js';
+import { askTheHelper, aiReady } from './ai.js';
 import { notifyNewThing, notificationsReady } from './notify.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -105,6 +106,7 @@ app.get('/api/health', async (_req, res) => {
       cloudinary: cloudinaryReady,
       storage: cloudinaryReady ? 'cloudinary' : 'disk',
       bunny: bunnyReady,
+      ai: aiReady(),
       notify: notificationsReady,
     });
   } catch (error) {
@@ -529,6 +531,38 @@ app.delete('/api/series/:id', requireKey, async (req, res, next) => {
     res.json({ ok: true });
   } catch (error) {
     next(error);
+  }
+});
+
+/* ------------------------- the little helper ------------------------- */
+// The Gemini key stays on the server; the browser only sends a question.
+const askAttempts = rateLimit({
+  max: 20,
+  windowMs: 10 * 60 * 1000,
+  message: 'Give the helper a little breath, then ask again.',
+});
+
+app.post('/api/ask-ai', askAttempts, async (req, res) => {
+  if (!aiReady()) {
+    return res.status(503).json({
+      error: 'The little assistant is not configured yet — add GEMINI_API_KEY on the server.',
+    });
+  }
+
+  const body = req.body || {};
+  const prompt = String(body.prompt || '').trim().slice(0, 1000);
+  if (!prompt) {
+    return res.status(400).json({ error: 'Ask it something first.' });
+  }
+
+  try {
+    const answer = await askTheHelper({ prompt, history: body.history });
+    res.json({ answer });
+  } catch (error) {
+    console.error('[ai]', error.message);
+    res.status(error.status || 502).json({
+      error: 'The little assistant could not answer just now. Try again in a moment.',
+    });
   }
 });
 

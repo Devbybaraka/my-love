@@ -33,6 +33,14 @@ async function read(res) {
 }
 
 export const api = {
+  /* the little helper — the key never leaves the server */
+  askAI: ({ prompt, history }) =>
+    fetch('/api/ask-ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt, history }),
+    }).then(read),
+
   /* Bunny Stream: mint a signature for one direct upload */
   createBunnyUpload: (title) =>
     fetch('/api/bunny/create-upload', {

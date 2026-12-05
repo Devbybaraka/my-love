@@ -7,6 +7,7 @@ A love letter and a little cinema, in one place.
 - **`/watch/:id`** — the player, plus "you may also like"
 - **`/upload`** — where you add films (passphrase protected)
 - **`/letter`** — where you rewrite the letter (passphrase protected)
+- **ask it** — a small assistant in the corner, for films and questions
 
 React + Vite + Tailwind on the front, Express + Postgres (Neon) on the back.
 
@@ -49,6 +50,7 @@ npm run db:init         # creates the `movies` and `letter` tables
 | `CLOUDINARY_CLOUD_NAME` / `_API_KEY` / `_API_SECRET` | for posters | Posters go to Cloudinary; empty means `./uploads/`. |
 | `RESEND_API_KEY` / `NOTIFY_EMAIL` | no | Sends *her* a short email when a new film or episode goes up. With them empty nothing is sent and uploads behave exactly the same. `NOTIFY_FROM` overrides the sender (default `onboarding@resend.dev`, which only delivers to your own Resend account address until you verify a domain). |
 | `PUBLIC_SITE_URL` | no | Used to put a working "open it" link in that email, e.g. `https://my-love-plum-five.vercel.app`. |
+| `GEMINI_API_KEY` | for the little helper | Server-side only key for **ask it** (`POST /api/ask-ai`, `gemini-2.5-flash`). Empty means the widget gently says it isn't configured — nothing else changes. Add it in Vercel → Project → Settings → Environment Variables, never in the frontend. |
 
 `.env` is gitignored. Never commit it.
 
@@ -448,6 +450,12 @@ A few details that make it feel less like a website:
 from the link — she never types a word to watch. Only *editing* is protected:
 `UPLOAD_PASSCODE` is required to add or remove films and to rewrite the
 letter, so nobody who finds the URL can change anything.
+
+**Ask it anything.** The little **ask** bubble in the corner posts to
+`/api/ask-ai`; the Gemini key is read from `process.env.GEMINI_API_KEY` on the
+server and never reaches the browser. It answers in a few warm sentences (it knows
+the site is your letter and gift to her), keeps a short in-page history, shows a
+quiet *thinking…* while it waits, and is limited to 20 questions per 10 minutes.
 
 **Picking up where you left off.** The player remembers the spot every few
 seconds, on that device only (nothing is stored on the server — her phone and

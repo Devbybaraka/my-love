@@ -16,22 +16,22 @@
   }
 
   ::selection {
-    background: rgba(197, 162, 83, 0.22);
-    color: #1a1a1a;
+    background: rgba(217, 119, 6, 0.18);
+    color: #13231c;
   }
 
   ::-webkit-scrollbar {
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #f7efe6;
+    background: #eef2f6;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(197, 162, 83, 0.35);
+    background: rgba(15, 41, 30, 0.22);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(197, 162, 83, 0.6);
+    background: rgba(15, 41, 30, 0.4);
   }
 }
 
@@ -40,17 +40,17 @@
     @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
   }
 
-  /* A quiet white card on cream. */
+  /* A quiet white card on snow, with one thin gold edge on top. */
   .glass {
-    @apply border border-gold/20 bg-white shadow-soft;
+    @apply border border-ink/[0.08] border-t-2 border-t-gold/80 bg-white shadow-soft;
   }
 
-  /* The one solid gold button. */
+  /* The one solid button: warm crimson against snow. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold
-      bg-gold px-7 py-3 text-[11px] uppercase tracking-[0.26em] text-white transition
-      hover:border-gold-deep hover:bg-gold-deep hover:shadow-gold
-      focus:outline-none focus-visible:ring-2 focus-visible:ring-gold/50 focus-visible:ring-offset-2
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-berry
+      bg-berry px-7 py-3 text-[11px] uppercase tracking-[0.26em] text-white transition
+      hover:border-berry-deep hover:bg-berry-deep
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-berry/40 focus-visible:ring-offset-2
       focus-visible:ring-offset-cream;
   }
 
@@ -72,12 +72,12 @@
     @apply mb-2 block text-[10px] uppercase tracking-[0.3em] text-ink/45;
   }
 
-  /* Soft light falling across cream: blush and a breath of gold. */
+  /* Snow, with one evergreen corner and a breath of gold. */
   .aura {
     background-image:
-      radial-gradient(58% 42% at 84% 2%, rgba(248, 225, 231, 0.75), transparent 68%),
-      radial-gradient(46% 38% at 6% 12%, rgba(197, 162, 83, 0.10), transparent 72%),
-      radial-gradient(90% 60% at 50% 108%, rgba(239, 230, 218, 0.7), transparent 72%);
+      radial-gradient(58% 42% at 88% 0%, rgba(15, 41, 30, 0.07), transparent 66%),
+      radial-gradient(46% 38% at 4% 14%, rgba(217, 119, 6, 0.08), transparent 72%),
+      radial-gradient(90% 60% at 50% 108%, rgba(230, 237, 243, 0.85), transparent 72%);
   }
 
   .rule-gold {
@@ -109,10 +109,10 @@
   top: -6vh;
   border-radius: 999px;
   background: #ffffff;
+  /* crisp snow on snow: a fine evergreen edge, no glow */
   box-shadow:
-    0 0 0 1px rgba(197, 162, 83, 0.18),
-    0 2px 5px rgba(168, 135, 61, 0.18),
-    0 0 10px rgba(255, 255, 255, 0.9);
+    0 0 0 1px rgba(15, 41, 30, 0.12),
+    0 1px 2px rgba(15, 41, 30, 0.10);
   animation-name: snowFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
@@ -139,9 +139,9 @@
   background-image: linear-gradient(
     90deg,
     transparent,
-    #2f5546 18%,
-    #e8c58c 50%,
-    #c2453f 82%,
+    #0f291e 18%,
+    #d97706 50%,
+    #b91c1c 82%,
     transparent
   );
 }
@@ -155,5 +155,5 @@
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
-  color: #a8873d;
+  color: #b45309;
 }
