@@ -7,6 +7,7 @@ import Upload from './pages/Upload';
 import LetterEditor from './pages/LetterEditor';
 import Series from './pages/Series';
 import AskAI from './components/AskAI';
+import XmasIntro from './components/XmasIntro';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -19,6 +20,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <>
+      <XmasIntro />
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Landing />} />
