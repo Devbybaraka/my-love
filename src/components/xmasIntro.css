@@ -1,15 +1,12 @@
-/* Festive intro overlay. Every rule is scoped under .xmas-intro- so nothing
+/* Festive loading screen. Every rule is scoped under .xmas-intro- so nothing
    leaks into the rest of the site. */
 
 .xmas-intro-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 0%, #0a1730 0%, #040a17 55%, #02060d 100%);
+  background: #040915;
   opacity: 1;
   transition: opacity 0.6s ease;
   isolation: isolate;
@@ -20,43 +17,12 @@
   pointer-events: none;
 }
 
-/* Centered 9:16 stage on desktop. It turns full-bleed on phones. */
-.xmas-intro-stage {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: min(100vw, calc(100vh * 9 / 16));
-  width: min(100vw, calc(100dvh * 9 / 16));
-  height: min(100vh, calc(100vw * 16 / 9));
-  height: min(100dvh, calc(100vw * 16 / 9));
-  overflow: hidden;
-  border-radius: 18px;
-  background: #040a17;
-  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.85);
-}
-
-.xmas-intro-top {
-  position: relative;
-  flex: 0 0 55%;
-  height: 55%;
-  min-height: 0;
-}
-
 .xmas-intro-canvas {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.xmas-intro-bottom {
-  position: relative;
-  display: flex;
-  flex: 0 0 45%;
-  flex-direction: column;
-  height: 45%;
-  min-height: 0;
-  border-top: 1px solid #1c2c48;
-  background: #0b1220;
 }
 
 .xmas-intro-skip {
@@ -88,156 +54,8 @@
   outline-offset: 2px;
 }
 
-/* Flat code panel header. */
-.xmas-intro-codebar {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px clamp(12px, 3vw, 20px);
-  border-bottom: 1px solid #1a2740;
-  background: #0e1626;
-  color: #8fa2bd;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  font-size: clamp(10px, 1.35vh, 12px);
-  letter-spacing: 0.02em;
-}
-
-.xmas-intro-dots {
-  display: inline-flex;
-  gap: 6px;
-}
-
-.xmas-intro-dots i {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #24344f;
-}
-
-.xmas-intro-dots i:nth-child(1) {
-  background: #9c4a45;
-}
-
-.xmas-intro-dots i:nth-child(2) {
-  background: #9c7a40;
-}
-
-.xmas-intro-dots i:nth-child(3) {
-  background: #477a59;
-}
-
-.xmas-intro-file {
-  color: #dbe4f0;
-  font-weight: 600;
-}
-
-.xmas-intro-lang {
-  margin-left: auto;
-  color: #66788f;
-}
-
-.xmas-intro-code {
-  flex: 1 1 auto;
-  min-height: 0;
-  margin: 0;
-  padding: clamp(10px, 2.2vh, 18px) clamp(12px, 3.4vw, 22px) 22px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  background: #0b1220;
-  color: #d7e0ee;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  font-size: clamp(8.5px, 1.5vh, 12.5px);
-  line-height: 1.55;
-  letter-spacing: 0;
-  tab-size: 4;
-  white-space: pre;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.xmas-intro-code::-webkit-scrollbar {
-  display: none;
-}
-
-.xmas-intro-code code {
-  font-family: inherit;
-  font-size: inherit;
-  white-space: pre;
-}
-
-.xmas-intro-code-line {
-  min-height: 1.55em;
-  white-space: pre;
-}
-
-.xmas-intro-tok-kw {
-  color: #f0a96b;
-}
-
-.xmas-intro-tok-fn {
-  color: #8fc7e8;
-}
-
-.xmas-intro-tok-str {
-  color: #a8d98a;
-}
-
-.xmas-intro-tok-num {
-  color: #e6c07b;
-}
-
-.xmas-intro-tok-cmt {
-  color: #6c7f99;
-  font-style: italic;
-}
-
-.xmas-intro-tok-const {
-  color: #d8b4fe;
-}
-
-.xmas-intro-tok-punct {
-  color: #93a4bd;
-}
-
-.xmas-intro-caret {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.05em;
-  margin-left: 1px;
-  vertical-align: text-bottom;
-  background: #f3c98b;
-  animation: xmasIntroBlink 1s steps(1) infinite;
-}
-
-@keyframes xmasIntroBlink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@media (max-width: 640px) {
-  .xmas-intro-stage {
-    width: 100vw;
-    height: 100vh;
-    height: 100dvh;
-    border-radius: 0;
-    box-shadow: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .xmas-intro-overlay {
     display: none;
-  }
-
-  .xmas-intro-caret {
-    animation: none;
   }
 }

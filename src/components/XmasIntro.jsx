@@ -1,116 +1,13 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import './xmasIntro.css';
 
-// Festive intro overlay: a rocket, a golden burst, then a 7-tier tree built from
-// the sparks, with a Python code panel that types along. It plays once per
-// browser session and then removes itself. No libraries, no video files.
+// Festive loading screen: a rocket, a golden burst, then a 7-tier tree built from
+// the sparks, with fireworks over the water. It fills the viewport, plays on every
+// page load, then fades out to show the site. No libraries, no video files.
 
-const STORAGE_KEY = 'xmas-intro-seen';
 const DURATION = 15; // seconds until the fade out starts
 const FADE_MS = 600;
 const REDUCED_QUERY = '(prefers-reduced-motion: reduce)';
-
-/* ------------------------------------------------------------------ */
-/* The Python file shown in the code panel. Keep lines short (<= 50).  */
-/* ------------------------------------------------------------------ */
-
-const CODE = `# xmas_tree.py
-# Draw a Christmas tree in the night sky.
-# Pure Python with Turtle. No extra libraries.
-
-import math
-import turtle
-
-screen = turtle.Screen()
-screen.setup(900, 900)
-screen.bgcolor("#0b1830")
-screen.tracer(0)  # draw fast, then show
-
-pen = turtle.Turtle()
-pen.hideturtle()
-pen.speed(0)
-
-TIERS = 7         # one light band for each tier
-TIER_HEIGHT = 55
-BASE_WIDTH = 190
-
-def draw_tier(level):
-    # Draw one tier: left point, tip, right point.
-    y = -160 + level * TIER_HEIGHT
-    half = BASE_WIDTH * (level + 1) / TIERS
-    pen.penup()
-    pen.goto(-half, y)
-    pen.pendown()
-    pen.color("#0f291e")
-    pen.begin_fill()
-    pen.goto(0, y + TIER_HEIGHT)
-    pen.goto(half, y)
-    pen.goto(-half, y)
-    pen.end_fill()
-
-def draw_lights(level):
-    # Add warm lights along the bottom of each tier.
-    y = -160 + level * TIER_HEIGHT + 8
-    half = BASE_WIDTH * (level + 1) / TIERS - 14
-    count = level + 2
-    for i in range(count):
-        x = -half + 2 * half * i / (count - 1)
-        pen.penup()
-        pen.goto(x, y)
-        pen.pendown()
-        if (i + level) % 2 == 0:
-            pen.dot(10, "#f3c98b")
-        else:
-            pen.dot(10, "#d9534f")
-
-def draw_star(x, y, size, tilt):
-    # Draw a five-point star at the top of the tree.
-    pen.penup()
-    pen.goto(x, y)
-    pen.setheading(90 + tilt)
-    pen.color("#ffd166")
-    pen.begin_fill()
-    for _ in range(5):
-        pen.forward(size)
-        pen.right(144)
-    pen.end_fill()
-
-def draw_trunk():
-    pen.penup()
-    pen.goto(-18, -202)
-    pen.color("#5b3a1e")
-    pen.begin_fill()
-    pen.goto(-18, -160)
-    pen.goto(18, -160)
-    pen.goto(18, -202)
-    pen.goto(-18, -202)
-    pen.end_fill()
-
-def draw_tree(tilt):
-    # Draw the whole tree, one tier at a time.
-    pen.clear()
-    draw_trunk()
-    for level in range(TIERS):
-        draw_tier(level)
-        draw_lights(level)
-    top_y = -160 + TIERS * TIER_HEIGHT + 16
-    draw_star(0, top_y, 26, tilt)
-
-# Loop with a slow twinkle so the tree moves.
-frame = 0
-while True:
-    tilt = math.sin(frame / 20.0) * 8
-    draw_tree(tilt)
-    pen.penup()
-    pen.goto(0, -160 + TIERS * TIER_HEIGHT + 10)
-    pen.dot(34, "#fff3c4")
-    screen.update()
-    frame += 1`;
-
-const CODE_LINES = CODE.split('\n');
-const TOTAL_CHARS = CODE.length;
-const CODE_START = 0.25;
-const CODE_SPAN = 14.35; // the last character lands at 14.6 s
 
 /* ------------------------------------------------------------------ */
 /* Small helpers                                                       */
@@ -906,114 +803,18 @@ function renderFrame(mainCtx, offCtx, off, w, h, t, dpr) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Python syntax highlighting (simple, flat colors)                    */
-/* ------------------------------------------------------------------ */
-
-const KEYWORDS = new Set([
-  'def', 'for', 'in', 'if', 'else', 'elif', 'return', 'import', 'from', 'while',
-  'True', 'False', 'None', 'with', 'as', 'and', 'or', 'not', 'class', 'break',
-  'continue', 'pass',
-]);
-
-const TOKEN_RE = /(#.*$)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)|(\s+)|([^\sA-Za-z0-9_]+)/g;
-
-function tokenizeLine(line) {
-  const tokens = [];
-  TOKEN_RE.lastIndex = 0;
-  let m;
-  while ((m = TOKEN_RE.exec(line))) {
-    const [text, comment, str, num, word, space, punct] = m;
-    let cls = '';
-    if (comment) cls = 'cmt';
-    else if (str) cls = 'str';
-    else if (num) cls = 'num';
-    else if (word) {
-      if (KEYWORDS.has(word)) cls = 'kw';
-      else if (/^\s*\(/.test(line.slice(TOKEN_RE.lastIndex))) cls = 'fn';
-      else if (/^[A-Z][A-Z0-9_]*$/.test(word)) cls = 'const';
-    } else if (space) cls = '';
-    else if (punct) cls = 'punct';
-    tokens.push({ text, cls });
-  }
-  return tokens;
-}
-
-const CODE_TOKENS = CODE_LINES.map(tokenizeLine);
-
-const CodePanel = memo(function CodePanel({ chars }) {
-  const preRef = useRef(null);
-
-  useEffect(() => {
-    const pre = preRef.current;
-    if (pre) pre.scrollTop = pre.scrollHeight;
-  }, [chars]);
-
-  const nodes = useMemo(() => {
-    const out = [];
-    let remaining = chars;
-    for (let i = 0; i < CODE_LINES.length; i += 1) {
-      if (remaining < 0) break;
-      const line = CODE_LINES[i];
-      const visible = Math.min(remaining, line.length);
-      const isCurrent = remaining <= line.length && chars < TOTAL_CHARS;
-      let budget = visible;
-      const parts = [];
-      for (let j = 0; j < CODE_TOKENS[i].length && budget > 0; j += 1) {
-        const tok = CODE_TOKENS[i][j];
-        const text = tok.text.slice(0, budget);
-        budget -= text.length;
-        parts.push(
-          tok.cls ? (
-            <span key={j} className={`xmas-intro-tok-${tok.cls}`}>{text}</span>
-          ) : (
-            <span key={j}>{text}</span>
-          )
-        );
-      }
-      out.push(
-        <div className="xmas-intro-code-line" key={i}>
-          {parts}
-          {isCurrent && <span className="xmas-intro-caret" aria-hidden="true" />}
-        </div>
-      );
-      remaining -= line.length + 1;
-    }
-    return out;
-  }, [chars]);
-
-  return (
-    <pre className="xmas-intro-code" ref={preRef} aria-hidden="true" tabIndex={-1}>
-      <code>{nodes}</code>
-    </pre>
-  );
-});
-
-/* ------------------------------------------------------------------ */
 /* Component                                                           */
 /* ------------------------------------------------------------------ */
 
 function shouldPlay() {
   if (typeof window === 'undefined') return 'hide';
-  try {
-    if (window.sessionStorage.getItem(STORAGE_KEY) === '1') return 'hide';
-  } catch {
-    /* storage is blocked — play anyway */
-  }
-  if (window.matchMedia && window.matchMedia(REDUCED_QUERY).matches) {
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, '1');
-    } catch {
-      /* ignore */
-    }
-    return 'hide';
-  }
+  if (window.matchMedia && window.matchMedia(REDUCED_QUERY).matches) return 'hide';
   return 'show';
 }
 
 export default function XmasIntro() {
   const [status, setStatus] = useState(shouldPlay);
   const [fading, setFading] = useState(false);
-  const [revealed, setRevealed] = useState(0);
   const canvasRef = useRef(null);
   const wrapRef = useRef(null);
   const rafRef = useRef(0);
@@ -1033,14 +834,9 @@ export default function XmasIntro() {
     fadeTimerRef.current = window.setTimeout(() => setStatus('hide'), FADE_MS);
   }, []);
 
-  // Mark the session and lock page scrolling while the overlay is up.
+  // Lock page scrolling while the overlay is up.
   useEffect(() => {
     if (status !== 'show') return undefined;
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, '1');
-    } catch {
-      /* ignore */
-    }
     const html = document.documentElement;
     const body = document.body;
     const prevHtml = html.style.overflow;
@@ -1103,16 +899,9 @@ export default function XmasIntro() {
     }
 
     const start = performance.now();
-    let lastChars = -1;
     const frame = (now) => {
       const t = (now - start) / 1000;
       renderFrame(mainCtx, offCtx, off, w, h, t, dpr);
-
-      const n = Math.min(TOTAL_CHARS, Math.floor(clamp((t - CODE_START) / CODE_SPAN) * TOTAL_CHARS));
-      if (n !== lastChars) {
-        lastChars = n;
-        setRevealed(n);
-      }
 
       if (t >= DURATION) {
         finish(false);
@@ -1142,31 +931,16 @@ export default function XmasIntro() {
 
   return (
     <div
+      ref={wrapRef}
       className={`xmas-intro-overlay${fading ? ' xmas-intro-fade' : ''}`}
       role="dialog"
-      aria-label="Christmas intro"
+      aria-label="Christmas loading screen"
       aria-modal="true"
     >
+      <canvas ref={canvasRef} className="xmas-intro-canvas" aria-hidden="true" />
       <button type="button" className="xmas-intro-skip" onClick={() => finish(false)}>
         Skip
       </button>
-      <div className="xmas-intro-stage">
-        <div className="xmas-intro-top" ref={wrapRef}>
-          <canvas ref={canvasRef} className="xmas-intro-canvas" aria-hidden="true" />
-        </div>
-        <div className="xmas-intro-bottom">
-          <div className="xmas-intro-codebar">
-            <span className="xmas-intro-dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="xmas-intro-file">xmas_tree.py</span>
-            <span className="xmas-intro-lang">Python 3</span>
-          </div>
-          <CodePanel chars={revealed} />
-        </div>
-      </div>
     </div>
   );
 }
